@@ -5,6 +5,12 @@
 
 set -e  # Exit on any error
 
+# Anchor to this script's directory. Every `cd` below is relative to the repo
+# root, so the script must not depend on the caller's working directory.
+# Some environments (e.g. hosts that set BASH_ENV to a startup file containing
+# a `cd`) hand this script a different CWD than you'd expect.
+cd "$(dirname "${BASH_SOURCE[0]}")" || exit 1
+
 echo "🤖 Simple MCP Client Setup"
 echo "=========================="
 

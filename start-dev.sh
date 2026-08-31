@@ -6,6 +6,10 @@
 
 set -e
 
+# Anchor to this script's directory. Every `cd` below is relative to the repo
+# root, so the script must not depend on the caller's working directory.
+cd "$(dirname "${BASH_SOURCE[0]}")" || exit 1
+
 # Parse arguments
 MODE=${1:-local}
 CUSTOM_API_URL=$2
